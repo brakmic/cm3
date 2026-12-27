@@ -31,6 +31,35 @@ GENERAL_PATTERNS = {
     ),
 }
 
+NDK_DIRECTORIES = {
+    "ndk",
+    "ndk3.2",
+    "ndk-include",
+    "ndk13-include",
+    "include_h",
+    "include_i",
+}
+NDK_LIBRARY_NAMES = {
+    "amiga.lib",
+    "small.lib",
+    "debug.lib",
+    "ddebug.lib",
+    "libamiga.a",
+    "libstubs.a",
+}
+
+
+def is_ndk_payload(path: Path) -> bool:
+    parts = [part.casefold() for part in path.parts]
+    name = path.name.casefold()
+    suffix = path.suffix.casefold()
+    return (
+        any(part in NDK_DIRECTORIES for part in parts[:-1])
+        or name in NDK_LIBRARY_NAMES
+        or suffix in {".sfd", ".fd"}
+        or (name.startswith("ndk") and suffix in {".lha", ".zip"})
+    )
+
 
 def git(root: Path, *arguments: str) -> bytes:
     return subprocess.check_output(["git", "-C", str(root), *arguments])
@@ -105,6 +134,8 @@ def main() -> int:
                 errors.append((relative_path, label))
 
         suffix = path.suffix.lower()
+        if is_ndk_payload(Path(relative_path)):
+            errors.append((relative_path, "NDK file or generated SDK library"))
         if suffix == ".rom" or path.name.lower().startswith("workbench") and suffix == ".adf":
             errors.append((relative_path, "licensed OS media candidate"))
         if suffix == ".adf":

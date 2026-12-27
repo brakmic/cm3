@@ -32,6 +32,33 @@ prebuilt host compiler or cross toolchain. Build and packaging scripts accept
 those local inputs at runtime. Generated emulator profiles and test outputs
 belong in a local run directory outside Git.
 
+## NDK distribution boundary
+
+The C bridges compile against AmigaOS NDK headers. The Amiga GCC toolchain
+links `libamiga.a` call stubs that libnix generates from NDK SFD files. The
+NDK is a local build dependency. It is not part of this source repository.
+
+[Hyperion offers NDK 3.2 R4 as a free download](https://www.hyperion-entertainment.com/index.php/component/content/article/303-amigaos-32-ndk-update-available).
+The archive's `ReadMe-NDK.txt` describes its contents and how libraries link
+into programs. It does not state terms for republishing the NDK. The
+[AmigaPorts toolchain inventory](https://github.com/AmigaPorts/m68k-amigaos-gcc/blob/master/COPYING-THIRD-PARTY.md)
+also lists the NDK 3.2 license as unknown. Free access to the download does
+not establish permission to bundle it with CM3.
+
+Do not commit NDK headers, FD or SFD files, original NDK static libraries,
+NDK archives, or a packaged cross toolchain that contains them. Do not put
+them in public Actions artifacts or caches. Each developer obtains and
+installs the NDK from its publisher or an authorized distributor. The same
+rule applies to Workbench files and Kickstart ROMs used by local tests.
+
+The CM3 test ADFs contain our programs, launch scripts, project data, and
+original icon art. Their file inventories contain no separate NDK or
+Workbench files. The executables can contain linked call stubs generated
+from NDK interface descriptions. Publishing these programs as compiler
+outputs is our practical distribution boundary. It is not a claim that the
+NDK package has an open redistribution license. The publication check rejects
+raw NDK files and generated SDK libraries in staged changes.
+
 ## Current limits
 
 - `Process.Create` and `Pipe.Open` report unsupported operations.

@@ -5,6 +5,9 @@ test programs, small project data files, and AmigaDOS launch scripts. They do
 not provide a bootable Workbench installation. A developer supplies licensed
 Workbench media and Kickstart ROMs separately.
 
+The [port status](../../../docs/notes/amigaos-m68k-port-status.md#ndk-distribution-boundary)
+records the NDK dependency and the rule against distributing SDK files.
+
 `current/` contains the disks used by the current automated tests. Earlier
 diagnostic disks live in the separate
 [CM3 Amiga test media repository](https://github.com/brakmic/cm3-amiga-test-media).
