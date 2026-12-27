@@ -132,7 +132,10 @@ PROCEDURE Align64On32 (system: TEXT; backend_mode: M3BackendMode_t): CARDINAL =
  * 64 with C, so records with such fields differed from C on I386_LINUX
  * with the C back end (#1647) and on I386_NT with the integrated one. *)
   BEGIN
-    IF System IN SET OF Systems{Systems.I386_NT,
+    IF Text.Equal (system, "M68K_AMIGAOS") THEN
+      (* Amiga GCC gives integer, pointer, and double members two-byte alignment. *)
+      RETURN 16;
+    ELSIF System IN SET OF Systems{Systems.I386_NT,
                                 Systems.NT386,
                                 Systems.I386_MINGW,
                                 Systems.I386_CYGWIN,
@@ -179,6 +182,18 @@ PROCEDURE Init (system: TEXT; in_OS_name: TEXT; backend_mode: M3BackendMode_t): 
     OS_name := in_OS_name;
 
     (* common values *)
+
+    Int32 := DefaultInt32;
+    Int64 := DefaultInt64;
+    Word32 := DefaultWord32;
+    Word64 := DefaultWord64;
+    Real := DefaultReal;
+    Address := Addr32;
+    Integer := Int32;
+    Word := Word32;
+    Longint := Int64;
+    Long := Word64;
+    Longreal.align := 64;
 
     Atomic_lock_free :=
         ARRAY [CGType.Word8..CGType.Addr] OF BOOLEAN { TRUE, .. };
@@ -258,9 +273,27 @@ PROCEDURE Init (system: TEXT; in_OS_name: TEXT; backend_mode: M3BackendMode_t): 
       END;
     END;
 
+    IF Text.Equal (system, "M68K_AMIGAOS") THEN
+      (* The plain 68000 has no lock-free compare-and-swap instruction. *)
+      Atomic_lock_free :=
+          ARRAY [CGType.Word8..CGType.Addr] OF BOOLEAN { FALSE, .. };
+
+      Int32.align := 16;
+      Int64.align := 16;
+      Word32.align := 16;
+      Word64.align := 16;
+      Real.align := 16;
+      Address.align := 16;
+      Integer := Int32;
+      Word := Word32;
+      Longint := Int64;
+      Long := Word64;
+    END;
+
     (* big endian *)
 
-    IF TextUtils.StartsWith(system, "PA")
+    IF Text.Equal(system, "M68K_AMIGAOS")
+        OR TextUtils.StartsWith(system, "PA")
         OR (TextUtils.StartsWith(system, "MIPS")
           AND NOT TextUtils.StartsWith(system, "MIPSEL")
           AND NOT TextUtils.StartsWith(system, "MIPS32EL")

@@ -63,8 +63,7 @@ PROCEDURE GenRefDesc (t: TT);
 PROCEDURE ScalarNoStraddle
   (t: TT;  offset: INTEGER; IsEltOrField: BOOLEAN): BOOLEAN;
 (* == RETURN (offset MOD t.alignment = 0) *)
-(* To preclude word-boundary-straddle, this assumes t's size
-   is no greater than its alignment. *) 
+(* Natural scalar alignment can be smaller than scalar size on some targets. *)
 
 PROCEDURE AddrNoStraddle
   (t: TT;  offset: INTEGER; IsEltOrField: BOOLEAN): BOOLEAN;

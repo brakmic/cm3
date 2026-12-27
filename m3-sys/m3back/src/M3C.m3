@@ -1536,7 +1536,8 @@ END record_define;
    offsets, as all padding was written before.  So scalars of 8 bytes are
    4-aligned on 32-bit targets (as the i386 System V ABI aligns them in
    structs; Visual C++ aligns them to 8), EXTENDED of 16 bytes 8-aligned,
-   and packed fields and what M3C writes as bytes 1-aligned. *)
+   and packed fields and what M3C writes as bytes 1-aligned.  A 68000 Amiga
+   gives 32-bit and 64-bit scalar members two-byte alignment. *)
 PROCEDURE CAlign(type: Type_t): INTEGER =
 VAR elt: Type_t;  size: INTEGER;
 BEGIN
@@ -1559,9 +1560,11 @@ BEGIN
     IF type.cgtype = CGType.Struct OR type.cgtype = CGType.Void THEN RETURN 1 END;
     size := CG_Bytes[type.cgtype];
     IF type.bit_size # size * 8 THEN RETURN 1 END;
-    IF size <= 4 THEN RETURN size END;
-    IF Target.Word.size = 32 THEN RETURN 4 END;
-    RETURN 8;
+    IF size <= 4 THEN RETURN MIN(size, TargetMap.CG_Align_bytes[type.cgtype]) END;
+    IF Target.Word.size = 32 THEN
+        RETURN MIN(4, TargetMap.CG_Align_bytes[type.cgtype]);
+    END;
+    RETURN MIN(8, TargetMap.CG_Align_bytes[type.cgtype]);
 END CAlign;
 
 PROCEDURE RoundUpBytes(n, align: INTEGER): INTEGER =
@@ -4343,7 +4346,7 @@ BEGIN
   IF NOT self.done_include_setjmp_h THEN
     print(self,
         "#include <setjmp.h>\n" &
-        "#if defined(_WIN32) || defined(__CYGWIN__) || defined(__MINGW__)\n" &
+        "#if defined(_WIN32) || defined(__CYGWIN__) || defined(__MINGW__) || defined(__amigaos__)\n" &
         "#define m3_setjmp(env) (setjmp(env))\n" &
         "#elif defined(__sun) || defined(__DJGPP__)\n" &
         "#define m3_setjmp(env) (sigsetjmp((env), 0))\n" &

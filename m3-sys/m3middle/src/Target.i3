@@ -32,7 +32,7 @@ CONST MaxAlign = 64;
 CONST UnknownAlign = MaxAlign + 1;
 
 CONST
-  OSNames = ARRAY OF TEXT { "POSIX", "WIN32" };
+  OSNames = ARRAY OF TEXT { "POSIX", "WIN32", "AMIGAOS" };
   EndianNames = ARRAY OF TEXT { "LITTLE", "BIG" }; 
 
 TYPE
@@ -281,13 +281,19 @@ TYPE
    target properties. *)
 
 VAR (*CONST*)
+  (* These scalar descriptors can have target-specific alignment. *)
+  Int32     := DefaultInt32;
+  Int64     := DefaultInt64;
+  Word32    := DefaultWord32;
+  Word64    := DefaultWord64;
+  Real      := DefaultReal;
   (* The following differ in size and alignment for 32/64-bit targets. *)
   Address   := Addr32;
-  Integer   := Int32; 
-  Word      := Word32;
+  Integer   := DefaultInt32;
+  Word      := DefaultWord32;
   (* The following differ only in alignment. *) 
-  Longint   := Int64;
-  Long      := Word64;
+  Longint   := DefaultInt64;
+  Long      := DefaultWord64;
   Longreal  := Float_type{CGType.LReel, Precision.Long, 64, 64, 8,
                  Float{Precision.Long, MinBinary64},
                  Float{Precision.Long, MaxBinary64}};
@@ -302,15 +308,15 @@ CONST
   Addr64    = Int_type{CGType.Addr,   64, 64, 64, 8, TInt.Zero, TWord.Max64};
   Int8      = Int_type{CGType.Int8,    8,  8,  8, 1, TInt.Min8, TInt.Max8};
   Int16     = Int_type{CGType.Int16,  16, 16, 16, 2, TInt.Min16, TInt.Max16};
-  Int32     = Int_type{CGType.Int32,  32, 32, 32, 4, TInt.Min32, TInt.Max32};
-  Int64     = Int_type{CGType.Int64,  64, 64, 64, 8, TInt.Min64, TInt.Max64};
+  DefaultInt32 = Int_type{CGType.Int32, 32, 32, 32, 4, TInt.Min32, TInt.Max32};
+  DefaultInt64 = Int_type{CGType.Int64, 64, 64, 64, 8, TInt.Min64, TInt.Max64};
   Word8     = Int_type{CGType.Word8,   8,  8,  8, 1, TInt.Zero,  TWord.Max8};
   Word16    = Int_type{CGType.Word16, 16, 16, 16, 2, TInt.Zero, TWord.Max16};
-  Word32    = Int_type{CGType.Word32, 32, 32, 32, 4, TInt.Zero, TWord.Max32};
-  Word64    = Int_type{CGType.Word64, 64, 64, 64, 8, TInt.Zero, TWord.Max64};
+  DefaultWord32 = Int_type{CGType.Word32, 32, 32, 32, 4, TInt.Zero, TWord.Max32};
+  DefaultWord64 = Int_type{CGType.Word64, 64, 64, 64, 8, TInt.Zero, TWord.Max64};
   Char      = Word8;
   Void      = Int_type{CGType.Void,  0,  8,  0, 0, TInt.Zero, TInt.Zero};
-  Real      = Float_type{CGType.Reel, Precision.Short, 32, 32, 4,
+  DefaultReal = Float_type{CGType.Reel, Precision.Short, 32, 32, 4,
                 Float{Precision.Short, MinBinary32},
                 Float{Precision.Short, MaxBinary32}};
 

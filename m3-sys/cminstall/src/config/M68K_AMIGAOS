@@ -1,0 +1,50 @@
+readonly TARGET = "M68K_AMIGAOS"
+readonly TARGET_ARCH = "M68K"
+readonly TARGET_OS = "AMIGAOS"
+readonly OS_TYPE = "AMIGAOS"
+readonly TARGET_ENDIAN = "BIG"
+readonly WORD_SIZE = "32BITS"
+readonly GNU_PLATFORM = "m68k-amigaos"
+readonly NAMING_CONVENTIONS = "0"
+readonly TARGET_NAMING = "0"
+
+M3_BACKEND_MODE = "C"
+M3_USE_STACK_WALKER = FALSE
+NOPTHREAD = TRUE
+
+include("cm3cfg.common")
+
+% The cross compiler must be on the host PATH. The nix13 runtime keeps the
+% first executable compatible with Kickstart 1.3.
+SYSTEM_CC = "m68k-amigaos-gcc -m68000 -msoft-float -mcrt=nix13"
+SYSTEM_LD = "m68k-amigaos-g++ -m68000 -msoft-float -mcrt=nix13"
+SYSTEM_ASM = "m68k-amigaos-as -m68000"
+SYSTEM_LIBS = { "LIBC" : [ "-lm" ] }
+SYSTEM_LIBORDER = [ "LIBC" ]
+
+proc compile_c(source, object, options, optimize, debug) is
+  local args = [ ]
+  if optimize args += "-O2" end
+  if debug args += "-g" end
+  return try_exec("@" & SYSTEM_CC, args, options, "-c", source, "-o", object)
+end
+
+proc assemble(source, object) is
+  return try_exec("@" & SYSTEM_ASM, source, "-o", object)
+end
+
+proc skip_lib(lib, shared) is
+  deriveds("", ["lib" & lib & ".a"])
+  return 0
+end
+
+proc make_lib(lib, options, objects, imported_libs, shared) is
+  local name = "lib" & lib & ".a"
+  deriveds("", [name])
+  return try_exec("@m68k-amigaos-ar", "cr", name, objects)
+end
+
+proc m3_link(prog, options, objects, imported_libs, shared) is
+  imported_libs = ConvertLibsToStandalone(imported_libs, shared)
+  return try_exec("@" & SYSTEM_LD, "-o", prog, options, objects, imported_libs)
+end

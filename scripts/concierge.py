@@ -102,6 +102,7 @@ HEADLESS = "headless"
 # Operating system classifications.
 POSIX = "POSIX"
 WIN32 = "WIN32"
+AMIGAOS = "AMIGAOS"
 
 # Setup logging to `concierge.log`
 
@@ -300,10 +301,10 @@ class Platform:
             "ALPHA", "ALPHA32", "ALPHA64", "AMD64", "ARM", "ARMEL", "ARM32",
             "ARM64", "ARM64EC", "IA64", "I386", "PPC", "PPC32", "PPC64",
             "SPARC", "SPARC32", "SPARC64", "MIPS32", "MIPS64EL", "MIPS64",
-            "PA32", "PA64", "RISCV64", "S390X", "SH"
+            "PA32", "PA64", "RISCV64", "S390X", "SH", "M68K"
         ]
         systems = [
-            "AIX",  "CE", "CYGWIN", "DARWIN", "FREEBSD", "HAIKU",
+            "AIX",  "AMIGAOS", "CE", "CYGWIN", "DARWIN", "FREEBSD", "HAIKU",
             "HPUX", "HPUX32", "HPUX64", "INTERIX", "IRIX", "LINUX",
             "MINGW", "NETBSD", "NT", "NT32", "NT64",
             "OPENBSD", "OSF", "SOLARIS", "VMS", "VMS32", "VMS64"
@@ -338,7 +339,7 @@ class Platform:
 
         # Many platforms only work on the C backend, or at least
         # there are no protesting users.
-        if re.search(r"ALPHA|CYGWIN|MINGW|OSF|RISCV|SOLARIS|HPUX|IA64|HAIKU", name):
+        if re.search(r"ALPHA|AMIGAOS|CYGWIN|MINGW|OSF|RISCV|SOLARIS|HPUX|IA64|HAIKU", name):
             return False
 
         return True
@@ -369,7 +370,7 @@ class Platform:
         return self.name() == "NT386" or self.name().endswith("_NT")
 
     def is_posix(self):
-        return not self.is_win32()
+        return not self.is_win32() and not self.name().endswith("_AMIGAOS")
 
     def is_win32(self):
         return self.is_mingw() or self.is_nt()
@@ -380,7 +381,11 @@ class Platform:
 
     def os(self):
         "As recognized by cm3"
-        return WIN32 if self.is_win32() else POSIX
+        if self.is_win32():
+            return WIN32
+        if self.name().endswith("_AMIGAOS"):
+            return AMIGAOS
+        return POSIX
 
     def _map_arch(self, arch):
         "Map Python's architecture name to CM3's architecture name"

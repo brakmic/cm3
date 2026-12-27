@@ -62,7 +62,8 @@ CONST
 
   Default_pgm = ARRAY OSKind OF TEXT { "a.out", "a.out", "NONAME.EXE", "a.out" };
 
-VAR target_os := ARRAY Compiler.OS OF OSKind{OSKind.Unix, OSKind.Win32}[Compiler.ThisOS];
+VAR target_os := ARRAY BOOLEAN OF OSKind{OSKind.Unix, OSKind.Win32}[
+    Compiler.ThisOS = Compiler.OS.WIN32];
 VAR d_sep := MxConfigC.DirectorySeparator (); (* forward or backward slash *)
 VAR v_sep := MxConfigC.DeviceSeparator (); (* zero or colon *)
 (*CONST DirSepText = ARRAY Compiler.OS OF TEXT{"/", "\\"}[Compiler.ThisOS];*)

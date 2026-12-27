@@ -1006,11 +1006,10 @@ PROCEDURE GenRefDesc (t: T) =
 (*EXPORTED (TypeRep.i3) *)
 PROCEDURE ScalarNoStraddle
   (t: TT;  offset: INTEGER; <*UNUSED*> IsEltOrField: BOOLEAN): BOOLEAN =
-(* To preclude word-boundary-straddle, this assumes t's size
-   is no greater than its alignment. *) 
+(* A naturally aligned scalar may cross a 32-bit word boundary on a target
+   whose ABI gives that scalar a smaller alignment. *)
   VAR u := Check (t);
   BEGIN
-    <* ASSERT u.info.size <= u.info.alignment *> 
     RETURN (offset MOD u.info.alignment = 0);
   END ScalarNoStraddle;
 
