@@ -1,0 +1,1237 @@
+{
+  "SchemaVersion": 1,
+  "CurrentCount": 15,
+  "ArchiveCount": 97,
+  "Images": [
+    {
+      "Name": "cm3-audio-channel-v1-df1.adf",
+      "Role": "archive",
+      "Group": "audio-math",
+      "Path": "scripts/amigaos-smoke/media/archive/audio-math/cm3-audio-channel-v1-df1.adf",
+      "SHA256": "A76CED61250937ADDEF3FA31E502A24147C5E6EDD67DE253863C973D6901F1E7",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-audio-channel-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "audio-math",
+      "Path": "scripts/amigaos-smoke/media/archive/audio-math/cm3-audio-channel-v1-wb204-df1.adf",
+      "SHA256": "A76CED61250937ADDEF3FA31E502A24147C5E6EDD67DE253863C973D6901F1E7",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-audio-playback-v1-df1.adf",
+      "Role": "archive",
+      "Group": "audio-math",
+      "Path": "scripts/amigaos-smoke/media/archive/audio-math/cm3-audio-playback-v1-df1.adf",
+      "SHA256": "6DC9853C102E32D6030B251C9E9E664A54693FB5DFEEE152D2DD811DB9C7E5C2",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-audio-playback-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "audio-math",
+      "Path": "scripts/amigaos-smoke/media/archive/audio-math/cm3-audio-playback-v1-wb204-df1.adf",
+      "SHA256": "6DC9853C102E32D6030B251C9E9E664A54693FB5DFEEE152D2DD811DB9C7E5C2",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-dos-rename-control-v1-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-dos-rename-control-v1-df1.adf",
+      "SHA256": "910A9270259F04EA5A77E15F6CF0CBC9721925CC9FEC2DF8F874DBCD56819104",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-exec-memory-v1-df1.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-exec-memory-v1-df1.adf",
+      "SHA256": "6DC84618C7C6E6955B8CD5F46058278AF0C269A0FE80E2259C29F92E10327DC2",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-exec-memory-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-exec-memory-v1-wb204-df1.adf",
+      "SHA256": "043F2EE314817434D5063012B61556718BF674CADC6CAF62E498E1FA0421FD49",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-file-time-control-v1-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-file-time-control-v1-df1.adf",
+      "SHA256": "D9ACAD5E9361CE93F4BFCFB23251C98985310F4B1EE5B64C6047A41D4C3CE34B",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-graphics-open-control-v1-df1.adf",
+      "Role": "archive",
+      "Group": "graphics-input",
+      "Path": "scripts/amigaos-smoke/media/archive/graphics-input/cm3-graphics-open-control-v1-df1.adf",
+      "SHA256": "AB7E404EBF1DEB0B273C4B493E668A727017EB513DE1D14A97DBD3A254E98E67",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-graphics-text-v1-df1.adf",
+      "Role": "archive",
+      "Group": "graphics-input",
+      "Path": "scripts/amigaos-smoke/media/archive/graphics-input/cm3-graphics-text-v1-df1.adf",
+      "SHA256": "ABC54421C85DE636F29336EEB567350C2E73668032E9254BAB5BE3BDD5390A41",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-intuition-close-v1-df1.adf",
+      "Role": "archive",
+      "Group": "graphics-input",
+      "Path": "scripts/amigaos-smoke/media/archive/graphics-input/cm3-intuition-close-v1-df1.adf",
+      "SHA256": "9E74BD41C6ED11A810F0116A224222CF5E6B07A80D4B807BAF5D73F78A040EF4",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-intuition-keyboard-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "graphics-input",
+      "Path": "scripts/amigaos-smoke/media/archive/graphics-input/cm3-intuition-keyboard-v1-wb13-df1.adf",
+      "SHA256": "3454F9FA0AA40542218DC27E39AFED1D619BFF71C427769FE7A72ED6575F63B8",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-intuition-keyboard-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "graphics-input",
+      "Path": "scripts/amigaos-smoke/media/archive/graphics-input/cm3-intuition-keyboard-v1-wb204-df1.adf",
+      "SHA256": "9DE59C204F2571CB6314A5A7B4BB27D6E4AC50FC3C9B036C26F22EF8E9623265",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-intuition-mouse-v1-df1.adf",
+      "Role": "archive",
+      "Group": "graphics-input",
+      "Path": "scripts/amigaos-smoke/media/archive/graphics-input/cm3-intuition-mouse-v1-df1.adf",
+      "SHA256": "9138EE91FD62433ED92730197430EA770B889FAA2E9692239690C5EF15B6C419",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-intuition-mouse-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "graphics-input",
+      "Path": "scripts/amigaos-smoke/media/archive/graphics-input/cm3-intuition-mouse-v1-wb204-df1.adf",
+      "SHA256": "5BD10475DD0F31201CCD265E21A05108C6BA14D6CFDD6C8FDA307C9777A4E813",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-buffered-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-buffered-20261220.adf",
+      "SHA256": "B34BF005830E82761B9A37F07BB1F884ECF1B78C394783E3531C95FAAA6118FD",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library",
+        "mathieeedoubtrans.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-buffered-stripped-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-buffered-stripped-20261220.adf",
+      "SHA256": "F56B581F9EBA3C862D9FC0F681C31E7022BEF5638EDADA75A52B19FD07D1D5D8",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library",
+        "mathieeedoubtrans.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-close-status-v1-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-close-status-v1-df1.adf",
+      "SHA256": "E535D8CD612D8D922116BC75156B885DDEC637725FC1C52B4D0C79C422703367",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-exit-flush-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-exit-flush-v1-wb13-df1.adf",
+      "SHA256": "C1498FCAA1DA0A8C80D2E4FCC7C2E5BF01103DE9B1CBA548DE737379178C3625",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-exit-flush-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-exit-flush-v1-wb204-df1.adf",
+      "SHA256": "5432363662BF309EA08209B954EE7D7538E6BE28CF6B501A906AE1205E0B7214",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-file-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-file-20261220.adf",
+      "SHA256": "E44344870A200821031E4C6DB5A754C7195489BBE5C81E7C9F260B69F87A09F0",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-file-expanded-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-file-expanded-20261220.adf",
+      "SHA256": "901A926580E5F14B9C98E110A163D93C5B43154239AAA83F6E8E3D49BD366BE8",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library",
+        "mathieeedoubtrans.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-file-with-math-20261220.adf",
+      "Role": "archive",
+      "Group": "audio-math",
+      "Path": "scripts/amigaos-smoke/media/archive/audio-math/cm3-libm3-file-with-math-20261220.adf",
+      "SHA256": "75F6E1B54D7219CD3436FAB8C05E7082F9ADC263199EF3F96BE1B2D988774E51",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library",
+        "mathieeedoubtrans.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-handle-status-v36-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-handle-status-v36-df1-20261220.adf",
+      "SHA256": "BE5D3C020F6BDC800137140123EFF16203123EE1FD03D9A6C1C0B9028D89F85A",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-command-arguments-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-command-arguments-df1-20261220.adf",
+      "SHA256": "C76B90BB977DF0A7C815F0AEC82DC2731D87903FA24BB9CDB46149C9061344FD",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-df1-20261220.adf",
+      "SHA256": "619913DA0DAB2726E2D814E2ADBE20F44BC6DE996E1BBB70799A21EC72DB8E38",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library",
+        "mathieeedoubtrans.library",
+        "mathieeesingbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-df1-generated-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-df1-generated-20261220.adf",
+      "SHA256": "80133961347577AF9E2AA98E03A5992AABAB52D39D45FCF8D5F0D93AF35B688E",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library",
+        "mathieeedoubtrans.library",
+        "mathieeesingbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-directory-iteration-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-directory-iteration-df1-20261220.adf",
+      "SHA256": "7ED05AB53AFDE3AE509FFA78F34BECDC38E4BB5413D650EC4425C64445ABDCAC",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-existing-file-mode-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-existing-file-mode-df1-20261220.adf",
+      "SHA256": "E3F88AA878A8A5F30DE5474E321CC9AE43F694C715FF4E52B7ECDD3CFAB4B199",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-exit-cleanup-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-exit-cleanup-df1-20261220.adf",
+      "SHA256": "A7C128475BAC5324A1B05CE3DF4D42A6C821E2133A83E6BCE2E69DEB53CF06C6",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-exit-cleanup-memory-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-exit-cleanup-memory-df1-20261220.adf",
+      "SHA256": "62937BB55E7DD501DAB553F4312773D5DB41AB3853DAA992B898431C3246D590",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-files-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-files-df1-20261220.adf",
+      "SHA256": "03E2AC4D48DE55BB79B46CDA6644EDAA3D9F05281A59E2C162925E4389D1A424",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-open-file-status-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-open-file-status-df1-20261220.adf",
+      "SHA256": "80BFDCA55B455E1BDA4E98B99F5B754675A661690534960C1572705ACD79B798",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-path-normalization-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-path-normalization-df1-20261220.adf",
+      "SHA256": "A64116007DA8EE7781EF4C19533D43B6846050E617970499C9CC4857037FA741",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-program-only-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-program-only-df1-20261220.adf",
+      "SHA256": "63B0C7869A16A64CC809F8CCF7C74483D460CD688C672115CB2DD27C34E41D45",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-quoted-runtime-arguments-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-quoted-runtime-arguments-df1-20261220.adf",
+      "SHA256": "F1B10729F3664BD364C0E4D18E6306C2285C417EBFF57F0157CAADD16852D24A",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-rename-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-rename-df1-20261220.adf",
+      "SHA256": "4D5B35C6937276C29EE6BA13D0AF069909E41694A281A38050DAE336E389D3F9",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-singbas32-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-singbas32-20261220.adf",
+      "SHA256": "52EFB2693A01A93711E9AF3650839732C13AF27FB5DBE7829821F200464D24DD",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library",
+        "mathieeedoubtrans.library",
+        "mathieeesingbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-softfloat-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "audio-math",
+      "Path": "scripts/amigaos-smoke/media/archive/audio-math/cm3-libm3-ks13-softfloat-df1-20261220.adf",
+      "SHA256": "2078725F656294DBEAF568D08F924C9E4A484BFB6C388F02BA71E2CB14279468",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library",
+        "mathieeedoubtrans.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-ks13-working-directory-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-ks13-working-directory-df1-20261220.adf",
+      "SHA256": "C6F955620AD81E9F8110C69C2FBCB89C5B7602E2876A2AF77F19265991C85A1C",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-script-validation-20261220.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-script-validation-20261220.adf",
+      "SHA256": "4486B3F0AA8866655BF8C9B52F3E82AF638841F58FA2088E20757D7E7049D58E",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library",
+        "mathieeedoubtrans.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-stdin-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-stdin-v1-wb13-df1.adf",
+      "SHA256": "669B375DEC2A80D5F07CC84D29C3DA0A6714C29ADB0EA03A5684AD5AF01603F2",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-stdin-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-stdin-v1-wb204-df1.adf",
+      "SHA256": "7B863F27CB55FFEA73284F52B1FF4559C587EC91723708566BDFB33D5F7DA990",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-stdio-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-stdio-v1-wb13-df1.adf",
+      "SHA256": "6CD550EC6654A501353AA4F3050B8B151F6C7C3843EE56F51216202A596F6D50",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-stdio-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-libm3-stdio-v1-wb204-df1.adf",
+      "SHA256": "491FDA597F8B87755BB280013A54AC4D3BD8D9E311F2A1B586744A3493597A41",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-math-double-v1-df1.adf",
+      "Role": "archive",
+      "Group": "audio-math",
+      "Path": "scripts/amigaos-smoke/media/archive/audio-math/cm3-math-double-v1-df1.adf",
+      "SHA256": "4729E281608B19E0E79F8087CA1CC5AF59F88D5C8BCC17FBC1FDBB7C681FAA2E",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-math-double-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "audio-math",
+      "Path": "scripts/amigaos-smoke/media/archive/audio-math/cm3-math-double-v1-wb204-df1.adf",
+      "SHA256": "4729E281608B19E0E79F8087CA1CC5AF59F88D5C8BCC17FBC1FDBB7C681FAA2E",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-memory-control-wb204-df1-20261220.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-memory-control-wb204-df1-20261220.adf",
+      "SHA256": "85751308E4701FE2B503AC16E07F54BFA7F9C153321407B3BCD38604623CB549",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-minimal-runtime-control-v1-df1.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-minimal-runtime-control-v1-df1.adf",
+      "SHA256": "F5D8454E1512134724365094DF316981A2771B564AFF74C4C09CEEBA4C408924",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-minimal.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-minimal.adf",
+      "SHA256": "29A6E4CF89073744B51F46329F753F2804E66F75C08A4A8074F1F9AFC2BF1A24",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-native-api-ks13.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-native-api-ks13.adf",
+      "SHA256": "ABC85FBCF28AFA9ADA315C71B6009EC2D1D4E95DEE568614EB73B8A0513D6F2C",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-os-version-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-os-version-v1-wb13-df1.adf",
+      "SHA256": "E11B089E23221EE0277FD0DE493E1ABD9E3EFB34DFD392119FBF97A110678C2F",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-os-version-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-os-version-v1-wb204-df1.adf",
+      "SHA256": "470BBD17BEC4F2C1C979454ABC4AE14D5D0D7F38C397F190B94547486F53F1CB",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-process-exit-status-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-process-exit-status-v1-wb13-df1.adf",
+      "SHA256": "3226999E37CC7ACD691133E665CAC51882F6A3397293EA7C7D0917FEFEA7EF77",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-process-exit-status-v2-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-process-exit-status-v2-wb13-df1.adf",
+      "SHA256": "D3C5DFB5D44EBA09A05B9DF5465700C0451E9396329DDD52C556C5A9ED584416",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-process-exit-status-v3-diagnostic-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-process-exit-status-v3-diagnostic-wb13-df1.adf",
+      "SHA256": "E7D11C65C016054F3CD36B1183255011A8C0411992BB47928454D6352AFD514F",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-process-exit-status-v3-diagnostic-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-process-exit-status-v3-diagnostic-wb204-df1.adf",
+      "SHA256": "ED5C57D4708A0A909744985EAC9D5451E4F2CAC21C5EA764A3A8E9538A99D2D6",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-project-viewer-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-project-viewer-v1-wb13-df1.adf",
+      "SHA256": "EBC6280F8E43219601B1296410E4F5190BD3B769273BFAF5FDFCAC473A90F6B6",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-project-viewer-v2-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-project-viewer-v2-wb13-df1.adf",
+      "SHA256": "6A5984C658D9FF3C58DFAF9297B6684A2B2C330744BE3FC2BBA8D8B82446D69F",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-project-viewer-v2-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-project-viewer-v2-wb204-df1.adf",
+      "SHA256": "E43A3B9F1D9DE2B7AF9732F5C81BA78666A506B3DA7485B8654614A8DB1C76CD",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-project-viewer-v2-wb205-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-project-viewer-v2-wb205-df1.adf",
+      "SHA256": "7F1813E4EE9AD002BA7C3AC1AB163CA67E68B69DC5E1054C4F5CFD1BD22EE37B",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-project-viewer-v3-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-project-viewer-v3-wb13-df1.adf",
+      "SHA256": "7F6EB54375367B82FF402C783FFFDA6AC9BA08A549EDFF4E38507CDBDAFA5A25",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "plain",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-project-viewer-v3-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-project-viewer-v3-wb204-df1.adf",
+      "SHA256": "28C684E12F7E2907B006C1D9180ABF9E9A49AE56F03B047C751E6035C49976B9",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "plain",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-dosprobe-baseline.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-dosprobe-baseline.adf",
+      "SHA256": "765A25783752E7EDDB4169115A9E913A77DE3F688317A120327C4F3477AA4A88",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-dosprobe-relative.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-dosprobe-relative.adf",
+      "SHA256": "4C48AE6358C1F13F9740D1E44FE9D9B6EC3E99759A6229F165D38200A5982AAC",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-final.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-final.adf",
+      "SHA256": "F23F0F45D3774770C66D4192513E6192C1EAA903733A2430B6B04FC7E4F958A1",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-gc-diagnostic.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-gc-diagnostic.adf",
+      "SHA256": "0713215A05C03EA7094F2CB2D40C836317ADB0C25A2E459F1357FF9ACE505ED8",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-ks13-rebuilt.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-ks13-rebuilt.adf",
+      "SHA256": "E9E8284002FBB5C10713C5678C6857878EF66830416D903BE790CAFAE755CE59",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-ks13-with-libs.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-ks13-with-libs.adf",
+      "SHA256": "4B2234BDB4CA649D4C3DF54D23372B2F2011BD62995E45F1DA2F5881ACA468EE",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-ks13.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-ks13.adf",
+      "SHA256": "3AFC97B9408B551886E32C2761FB6CDF614C944436953BA7BAFC55A95FC5FFBC",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-local-precheck.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-local-precheck.adf",
+      "SHA256": "3AF9D1B16B447AF4E030CB41A80D567FE0AAB97CA23511E11BCD1A6647917A23",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-local-range.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-local-range.adf",
+      "SHA256": "A31AEE45B5B344803805689328A8E7B758D6D468A05FFDD5A5E5AEC835ED8E5C",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-memoryprobe.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-memoryprobe.adf",
+      "SHA256": "83146F2D865EEC62374C1C730FDE0CB8BDA25E1F6ED470D4A6B168BA630DDC77",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-oddroot.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-oddroot.adf",
+      "SHA256": "BB07DF4648EF22D3CA36F585E7B1F8092439122A3BA35E013B7290DEF5DC80AD",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-progress-v2.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-progress-v2.adf",
+      "SHA256": "487A80A0376E9857AC5E66C90F0114BE09D43FE0E6DAF3C1A53CC9BD10306129",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-progress.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-progress.adf",
+      "SHA256": "FC08FD8B8870D6701C028EE26BA2A299863F0CF6AA82EDB2ED1CA6EF77039143",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-smallheap.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-smallheap.adf",
+      "SHA256": "80B0086E7FB24C49B49E4BC179D21A53A7C4A9860EA333A1126A999341FB0B00",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-stack-save-fix.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-stack-save-fix.adf",
+      "SHA256": "4797D00963078C2B66E35FAFA1B4AAE285C1B61B8D670AF67323EA6C8311A076",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-runtime-stack64k.adf",
+      "Role": "archive",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/archive/runtime/cm3-runtime-stack64k.adf",
+      "SHA256": "5DB97042A98B6EC8502844D3D71CEA642E9E712502927B8E675363130862F9FE",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [
+        "mathieeedoubbas.library"
+      ],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-unsupported-process-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-unsupported-process-v1-wb13-df1.adf",
+      "SHA256": "90546611648FD3B83A29CEF5BFD9EEEE0F4BA293DA46736CAF2D7547CE47D217",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-unsupported-process-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/archive/files-process/cm3-unsupported-process-v1-wb204-df1.adf",
+      "SHA256": "02B209369749E7BACD64603BE6E17688A4BBAB4BCCE85BC359A97F741386F231",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-direct-output-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-direct-output-v1-wb13-df1.adf",
+      "SHA256": "ED4E90A8B606EB1828F3887A77E57B7B4775E9748658CDA8635F32105DDCC68D",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "plain",
+      "HasProjectIcon": false,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-direct-output-v2-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-direct-output-v2-wb13-df1.adf",
+      "SHA256": "8B99C00CFB2FE7D5E30C98472D9D56BE7346C8748F20D74E8502125774707921",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "plain",
+      "HasProjectIcon": false,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-launch-v1-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-launch-v1-df1.adf",
+      "SHA256": "2023C6657BAE4771F0FD064408D27D60B9181E56CDCC8AEC9D18899C7B09B4EC",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "plain",
+      "HasProjectIcon": false,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-launch-v1-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-launch-v1-wb204-df1.adf",
+      "SHA256": "7429953FA4AD8E43D2C92202C35AA5AAEC63E3EFA4E8D3C382A1F7076E61522B",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "plain",
+      "HasProjectIcon": false,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-message-v1-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-message-v1-df1.adf",
+      "SHA256": "DF48B90A8B3B05E2C0A9E37B96D88D88A2A2B8069AFF43E011FA48473330414C",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": false,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-message-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-message-v1-wb13-df1.adf",
+      "SHA256": "18612221DA6A69F15293A0238F85B3D5AB18759939FA77EB3A7A3A06F0E11B28",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": false,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-name-probe-v3-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-name-probe-v3-wb13-df1.adf",
+      "SHA256": "2E6661B343BCB2FDF99F0ECC8E84BF80DA125ED3FBB569AEDE8B59A4AF9073A7",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-output-probe-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-output-probe-v1-wb13-df1.adf",
+      "SHA256": "913A2103648FF399B6AD4FCED103497D1F7BE6047B5F43FB61256454136F9496",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "plain",
+      "HasProjectIcon": false,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-output-probe-v2-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-output-probe-v2-wb13-df1.adf",
+      "SHA256": "6C4B320622816E2C8B942EC747D0A0F4C5F8D85EBE3DB8697F8897B1284E2D93",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "plain",
+      "HasProjectIcon": false,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-project-file-v6-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-project-file-v6-wb13-df1.adf",
+      "SHA256": "D7E551890AF283BCF81917C4425B8F0ADA1CA0B0AF349429EA09E03B823162EB",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-project-file-v6-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-project-file-v6-wb204-df1.adf",
+      "SHA256": "31811A9052752F6AA36814398009AAEA7A7800D5BC0AC94ECE953BDCDB12956A",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-project-probe-v2-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-project-probe-v2-wb13-df1.adf",
+      "SHA256": "E970C696F8AF951477386702CD47AD9484F3ED792588F7BCED21A49EC2243EBE",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-project-v1-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-project-v1-wb13-df1.adf",
+      "SHA256": "CCDEF7465FB5C57DB67E097E26ABEF1B59EA7EE96683844B97168126989E4221",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-project-v4-wb13-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-project-v4-wb13-df1.adf",
+      "SHA256": "307AA4491746C33D360B53964E0F6F4F765D282BE0AF721D74818BDCC27F6441",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-project-v4-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-project-v4-wb204-df1.adf",
+      "SHA256": "D9F50D8299CF066AFE34DB26D60249818B84E9AA839F2FAD33044774F85B2345",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-workbench-project-v5-wb204-df1.adf",
+      "Role": "archive",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/archive/workbench/cm3-workbench-project-v5-wb204-df1.adf",
+      "SHA256": "3E1242F27AC61355639F126151706BC86EBD77CFDA916E90C760E543517A4D83",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "test",
+      "HasProjectIcon": true,
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-audio-channel-v1-wb204-df1.adf",
+      "Role": "current",
+      "Group": "audio-math",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-audio-channel-v1-wb204-df1.adf",
+      "SHA256": "93C7DB5105ED42CC1442AC60F2CB2FB0F3068FD643098CB23D618875B1B326B6",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-audio-playback-v1-wb204-df1.adf",
+      "Role": "current",
+      "Group": "audio-math",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-audio-playback-v1-wb204-df1.adf",
+      "SHA256": "7EC0AFC38D52BFDFAE24ECFEA3E17CB289D494AA557D56302BC451C6F754434E",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-dos-rename-control-v1-df1.adf",
+      "Role": "current",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-dos-rename-control-v1-df1.adf",
+      "SHA256": "910A9270259F04EA5A77E15F6CF0CBC9721925CC9FEC2DF8F874DBCD56819104",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-exec-memory-v1-wb204-df1.adf",
+      "Role": "current",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-exec-memory-v1-wb204-df1.adf",
+      "SHA256": "2A5E67288072C90C6646B19A72D97CD3516C2B25E77A36D0ADF3F76AD1E751F6",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-file-time-control-v1-df1.adf",
+      "Role": "current",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-file-time-control-v1-df1.adf",
+      "SHA256": "77FB40238AF4CED1CBB892EA23DBDB147CA89150DD54BF5C24D0B07FF9893EDC",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-close-status-v1-df1.adf",
+      "Role": "current",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-libm3-close-status-v1-df1.adf",
+      "SHA256": "5026F8A351589F0E27243C02C26DDC455A1439D2FAC48F321A37C5F548988A0D",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-exit-flush-v1-wb204-df1.adf",
+      "Role": "current",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-libm3-exit-flush-v1-wb204-df1.adf",
+      "SHA256": "5FF560A096E6896FE4D163EDC66C0E520D8814BE502E57989BF006082D6284A1",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-handle-status-v36-df1-20261220.adf",
+      "Role": "current",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-libm3-handle-status-v36-df1-20261220.adf",
+      "SHA256": "06E9B3C94FD7510284583AAA1663FF157BC0E9F65C36E1C72F804465E25FA19D",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-stdin-v1-wb204-df1.adf",
+      "Role": "current",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-libm3-stdin-v1-wb204-df1.adf",
+      "SHA256": "FC75BAD5610F9D72DA14AA65E7AD28DBE5085D34FD28FB854CBEAD2A40C49541",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-libm3-stdio-v1-wb204-df1.adf",
+      "Role": "current",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-libm3-stdio-v1-wb204-df1.adf",
+      "SHA256": "31C7743E26C4B5AB588CFA2BB1CD15EAD415CE3FBB3D1E2A788F2756708CD065",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-math-double-v1-wb204-df1.adf",
+      "Role": "current",
+      "Group": "audio-math",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-math-double-v1-wb204-df1.adf",
+      "SHA256": "F0AB3BC0E5F201F8F070A8114DD318542BA51DFA6418D5AA3739857A0693A878",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-minimal-runtime-control-v1-df1.adf",
+      "Role": "current",
+      "Group": "runtime",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-minimal-runtime-control-v1-df1.adf",
+      "SHA256": "7E2A22CF89DB546C1C4A6433C6237DC1655DD619DB2EDE4D6092BE895F77246C",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-process-exit-status-v3-diagnostic-wb204-df1.adf",
+      "Role": "current",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-process-exit-status-v3-diagnostic-wb204-df1.adf",
+      "SHA256": "8951A91B96304F4830659A88F1F9AD61ECC736D505DCBC2B3D90F858E8E4F5A2",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-unsupported-process-v1-wb204-df1.adf",
+      "Role": "current",
+      "Group": "files-process",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-unsupported-process-v1-wb204-df1.adf",
+      "SHA256": "3F75BB5231F6E38F8AF19CE0004D00042A35350E14A90B4562DA6CFC9B8396E9",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "Repacked": true
+    },
+    {
+      "Name": "cm3-project-viewer-v3.adf",
+      "Role": "current",
+      "Group": "workbench",
+      "Path": "scripts/amigaos-smoke/media/current/cm3-project-viewer-v3.adf",
+      "SHA256": "B2C77D0011595E1EA3F3ADD48BED6C1A241196BFE13AF27B54C28B8D7E19A3C0",
+      "Size": 901120,
+      "RemovedLicensedLibraryFiles": [],
+      "ToolIconMode": "plain",
+      "HasProjectIcon": true,
+      "Repacked": true
+    }
+  ]
+}

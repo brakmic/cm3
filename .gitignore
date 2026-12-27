@@ -107,3 +107,6 @@ scripts/python/cm3-boot-
 # Python byte code
 __pycache__/
 *.pyc
+
+# Historical ADFs live in the separate CM3 Amiga test media repository.
+scripts/amigaos-smoke/media/archive/
