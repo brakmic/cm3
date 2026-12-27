@@ -368,6 +368,11 @@ M3EXTERNC_END
 #include <io.h>
 #include <process.h>
 typedef ptrdiff_t ssize_t;
+#elif defined(__amigaos__)
+#include <dirent.h>
+#include <unistd.h>
+#include <sys/time.h>
+#define ZeroMemory(a, b) (memset((a), 0, (b)))
 #else
 #include <sys/ioctl.h>
 #include <sys/mman.h>

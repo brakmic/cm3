@@ -11,10 +11,12 @@ extern "C" {
 #endif
 
 /*
-EnvFromMain is either char** from main, or char* GetEnvironmentStringsA from WinMain.
-Rather than make a coordinated compiler/runtime change, we just ignore
-the compiler-provided data and make the runtime always work.
-One additional copy of the environment variables is leaked per .exe/.dll.
+EnvFromMain is the environment argument passed to main.  On Windows, the
+runtime obtains a fresh copy from GetEnvironmentStringsA instead.  That copy
+is leaked once per executable or DLL.
+
+Amiga libnix leaves the third argument to main empty.  Its environ list
+contains the values that the runtime expects.
 
 RTLinker__GetEnvironmentStrings here matches M3C output (subject to change).
 That is why "ADDRESS" and not e.g. "void*".
@@ -24,6 +26,8 @@ RTLinker__GetEnvironmentStrings (ADDRESS EnvFromMain)
 {
 #ifdef _WIN32
     return (ADDRESS)GetEnvironmentStringsA ();
+#elif defined(__amigaos__)
+    return (ADDRESS)environ;
 #else
     return EnvFromMain;
 #endif

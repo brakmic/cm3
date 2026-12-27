@@ -1,0 +1,3 @@
+INTERFACE ThreadAmiga;
+
+END ThreadAmiga.

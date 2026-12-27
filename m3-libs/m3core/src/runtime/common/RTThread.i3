@@ -8,7 +8,7 @@
 
 UNSAFE INTERFACE RTThread;
 
-IMPORT FloatMode, RT0, RTHeapRep;
+IMPORT Compiler, FloatMode, RT0, RTHeapRep;
 
 (*--------------------------------------------- garbage collector support ---*)
 
@@ -24,10 +24,11 @@ PROCEDURE SuspendOthers ();
 PROCEDURE ResumeOthers ();
 (* Resume the threads suspended by "SuspendOthers" *)
 
-(* We assume that the compiler ensures pointers are stored at aligned
-   locations in the stacks.  The garbage collector scans thread stacks, but
-   only looks at these possible pointer locations. *)
-CONST PointerAlignment = BYTESIZE(ADDRESS);
+(* Scan every location where the compiler can store a pointer.  Amiga GCC
+   aligns pointers to two bytes even though an ADDRESS occupies four bytes. *)
+CONST PointerAlignment = ARRAY BOOLEAN OF CARDINAL {
+    BYTESIZE(ADDRESS), 2
+  }[Compiler.ThisOS = Compiler.OS.AMIGAOS];
 
 PROCEDURE ProcessStacks (p: PROCEDURE (start, limit: ADDRESS));
 (* Apply p to each thread stack, with [start..limit) being the limits

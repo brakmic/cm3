@@ -95,8 +95,12 @@ end
 % The values could be output by the backend, or even the generated C
 % include the native headers and reference the native symbols.
 %
-LibdExport("hand" & { "WIN32" : ".obj", "POSIX" : ".o"  }{OS_TYPE})
-LibdExport("Uconstants" & { "WIN32" : ".obj", "POSIX" : ".o"  }{OS_TYPE})
+LibdExport("hand" & { "WIN32" : ".obj", "POSIX" : ".o", "AMIGAOS" : ".o" }{OS_TYPE})
+if equal (OS_TYPE, "AMIGAOS")
+  LibdExport("UconstantsAmiga.o")
+else
+  LibdExport("Uconstants" & { "WIN32" : ".obj", "POSIX" : ".o" }{OS_TYPE})
+end
 
 
 Library("m3core")

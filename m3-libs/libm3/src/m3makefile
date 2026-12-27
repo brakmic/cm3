@@ -12,6 +12,10 @@
 
 import ("m3core")
 
+if equal (OS_TYPE, "AMIGAOS")
+  import ("amigaos")
+end
+
 %----------------------------------------------- machine dependent packages ---
 
 include_dir ("os")

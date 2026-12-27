@@ -1,0 +1,3 @@
+% Reuse the Unix interface while selecting Amiga C bindings separately.
+include_dir("../POSIX")
+c_source("UconstantsAmiga")

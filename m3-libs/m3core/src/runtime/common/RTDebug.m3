@@ -6,7 +6,8 @@ UNSAFE MODULE RTDebug EXPORTS RTDebug, RTHooks;
 IMPORT RT0, RTIO, Compiler;
 
 CONST
-  EOL = ARRAY Compiler.OS OF TEXT { "\n", "\r\n" }[ Compiler.ThisOS ];
+  EOL = ARRAY BOOLEAN OF TEXT { "\n", "\r\n" }[
+      Compiler.ThisOS = Compiler.OS.WIN32 ];
 
 VAR
   handler: Handler := NIL;

@@ -8,5 +8,7 @@
 
 module("TimePosix")
 module("DatePosix")
-c_source("DatePosixC")
+if not equal (OS_TYPE, "AMIGAOS")
+  c_source("DatePosixC")
+end
 c_source("TimePosixC")

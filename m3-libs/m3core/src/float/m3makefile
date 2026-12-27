@@ -61,6 +61,9 @@ if not defined ("M3TESTS")
   foreach f in _FloatPieces{TARGET}
     include_dir (f)
   end
+  if equal (TARGET_OS, "AMIGAOS")
+    include_dir ("AMIGAOS")
+  end
 end
 
 ship_source ("m3makefile")

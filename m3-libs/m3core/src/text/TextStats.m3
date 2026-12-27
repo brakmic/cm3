@@ -32,8 +32,8 @@ PROCEDURE InitOps (VAR i: OpsInfo) =
         Opi.MaxIterCt := 0;
         Opi.CurRecurseCt := 0;
         Opi.CurIterCt := 0;
-        Opi.Time1 := 0.0;
-        Opi.Time2 := 0.0
+        Opi.Time1 := 0.0D0;
+        Opi.Time2 := 0.0D0
       END
     END
   END InitOps;  
@@ -70,8 +70,8 @@ PROCEDURE NoteFinished (o: Op) =
         Opi.MaxIterCt := MAX (Opi.MaxIterCt, Opi.CurIterCt);
         LElapsedSecsTick := Tick . ToSeconds ( LStopTick - GStartTick [ o ] ); 
         LElapsedSecsTime := LStopTime - GStartTime [ o ] ; 
-        Opi.Time1 := Opi . Time1 + FLOAT (LElapsedSecsTick, REAL); 
-        Opi.Time2 := Opi . Time2 + FLOAT (LElapsedSecsTime, REAL) 
+        Opi.Time1 := Opi . Time1 + LElapsedSecsTick;
+        Opi.Time2 := Opi . Time2 + LElapsedSecsTime
       END (* WITH *) 
     END (* IF *) 
   END NoteFinished;
@@ -127,7 +127,7 @@ PROCEDURE CountTime1 (o: Op; t: REAL) =
     IF Ops # NIL AND TextClass.CollectStats 
     THEN WITH Opi = Ops ^ [o]
       DO
-        Opi.Time1 := Opi.Time1 + t
+        Opi.Time1 := Opi.Time1 + FLOAT(t, LONGREAL)
       END (* WITH *) 
     END (* IF *) 
   END CountTime1;
@@ -139,7 +139,7 @@ PROCEDURE CountTime2 (o: Op; t: REAL) =
     IF Ops # NIL AND TextClass.CollectStats 
     THEN WITH Opi = Ops ^ [o]
       DO
-        Opi.Time2 := Opi.Time2 + t
+        Opi.Time2 := Opi.Time2 + FLOAT(t, LONGREAL)
       END (* WITH *) 
     END (* IF *) 
   END CountTime2;

@@ -17,7 +17,7 @@ UNSAFE MODULE RTCollector EXPORTS RTCollector, RTCollectorSRC,
 IMPORT RT0, RTHeapEvent, RTHeapMap, RTIO;
 IMPORT RTMisc, RTOS, RTParams, RTPerfTool, RTProcess, RTType;
 IMPORT Word, Thread, RTThread;
-IMPORT TextLiteral AS TextLit, RTLinker, Time;
+IMPORT TextLiteral AS TextLit, RTLinker, Time, Compiler;
 
 FROM RT0 IMPORT Typecode, TypeDefn;
 FROM RT0 IMPORT Forwarded, GetTypecode, Dirty, Gray, Weak, MarkA, MarkB,
@@ -640,7 +640,9 @@ TYPE CollectorState = {Zero, One, Two, Three, Four, Five};
 VAR collectorState := CollectorState.Zero;
 
 VAR
-  threshold := ARRAY [0 .. 1] OF REAL {FLOAT(InitialPages DIV 4), 1.0};
+  threshold := ARRAY [0 .. 1] OF LONGREAL {
+    FLOAT(InitialPages DIV 4, LONGREAL), 1.0D0
+  };
 (* start a collection as soon as current space reaches threshold[0] /
    threshold[1] pages; the initial value is 1/4 InitialPages *)
 
@@ -677,7 +679,7 @@ PROCEDURE CollectEnough () =
       t1 := Time.Now();
       cycleCost := cycleCost + (t1 - t0);
       CollectorOff();
-      IF tsIndex >= 0 THEN
+      IF tsIndex >= 0 AND tsIndex + 1 < NUMBER(tStamps^) THEN
         tStamps[tsIndex] := t0; INC(tsIndex);
         tStamps[tsIndex] := t1; INC(tsIndex);
       END;
@@ -695,9 +697,11 @@ PROCEDURE Behind (): BOOLEAN =
       RETURN FALSE;
     END;
     IF collectorState = CollectorState.Zero THEN
-      RETURN FLOAT(n_new + n_copied + n_promoted) * threshold[1] >= threshold[0];
+      RETURN FLOAT(n_new + n_copied + n_promoted, LONGREAL) *
+             threshold[1] >= threshold[0];
     ELSE
-      RETURN FLOAT(n_new) * gcRatio >= FLOAT(n_copied);
+      RETURN FLOAT(n_new, LONGREAL) * FLOAT(gcRatio, LONGREAL) >=
+             FLOAT(n_copied, LONGREAL);
     END;
   END Behind;
 
@@ -1005,13 +1009,13 @@ PROCEDURE CollectSomeInStateFive () =
 
     InvokeMonitors(before := FALSE);
 
-    VAR n_survivors := FLOAT(n_copied + n_promoted);
+    VAR n_survivors := FLOAT(n_copied + n_promoted, LONGREAL);
     BEGIN
       IF partialCollection THEN
         partialCollectionNext := n_survivors * threshold[1] < threshold[0];
       ELSE
-        threshold[0] := n_survivors * (gcRatio + 1.0);
-        threshold[1] := gcRatio;
+        threshold[0] := n_survivors * (FLOAT(gcRatio, LONGREAL) + 1.0D0);
+        threshold[1] := FLOAT(gcRatio, LONGREAL);
         partialCollectionNext := TRUE;
       END;
     END;
@@ -2645,7 +2649,7 @@ VAR fragment0, fragment1: ADDRESS := NIL;
 
 CONST
   MB = 16_100000;
-  MinNewFactor = 0.2;			 (* grow the heap by at least 20% *)
+  MinNewFactor = 0.2D0;			 (* grow the heap by at least 20% *)
 
   (* In bytes, so that a change of page size does not change them. *)
   InitialBytes = 16_40000;		 (* 256K *)
@@ -2707,7 +2711,7 @@ PROCEDURE GrowHeap (pp: INTEGER): BOOLEAN =
       pp := MAX(pp, InitialPages);
     ELSE
       pp := MAX(pp, MinNewPages);
-      pp := MAX(pp, CEILING(FLOAT(allocatedPages) * MinNewFactor));
+      pp := MAX(pp, CEILING(FLOAT(allocatedPages, LONGREAL) * MinNewFactor));
     END;
     VAR bytes := (pp + 1) * BytesPerPage;
     BEGIN
@@ -2789,7 +2793,8 @@ PROCEDURE GrowHeap (pp: INTEGER): BOOLEAN =
     IF heap_stats THEN
       VAR
         span    := (p1 - p0) * BytesPerPage;
-        density := ROUND (FLOAT(total_heap) * 100.0 / FLOAT (span));
+        density := ROUND (FLOAT(total_heap, LONGREAL) * 100.0D0 /
+                          FLOAT (span, LONGREAL));
       BEGIN
         RTIO.PutText ("   span: ");
         RTIO.PutInt  (span DIV MB);
@@ -2818,12 +2823,17 @@ PROCEDURE GrowHeap (pp: INTEGER): BOOLEAN =
     RETURN TRUE;
   END GrowHeap;
 
+CONST
+  BenchStampCount = ARRAY BOOLEAN OF CARDINAL {
+    1048576, 4096
+  }[Compiler.ThisOS = Compiler.OS.AMIGAOS];
+
 VAR
   minorCollections := 0;                 (* the number of minor GCs begun *)
   majorCollections := 0;		 (* the number of major GCs begun *)
   checkLoadTracedRef := 0;
   checkStoreTraced := 0;
-  tStamps: ARRAY [0..1048575] OF Time.T;
+  tStamps: UNTRACED REF ARRAY OF Time.T := NIL;
   tsIndex := -1;
   tStart: Time.T;
 
@@ -2833,6 +2843,9 @@ PROCEDURE StartBench() =
     minorCollections := 0;
     checkLoadTracedRef := 0;
     checkStoreTraced := 0;
+    IF tStamps = NIL THEN
+      tStamps := NEW(UNTRACED REF ARRAY OF Time.T, BenchStampCount);
+    END;
     tsIndex := 0;
     tStart := Time.Now();
   END StartBench;
@@ -2841,7 +2854,8 @@ PROCEDURE FinishBench() =
   VAR
     tEnd    := Time.Now();
     span    := (p1 - p0) * BytesPerPage;
-    density := ROUND (FLOAT(total_heap) * 100.0 / FLOAT (span));
+    density := ROUND (FLOAT(total_heap, LONGREAL) * 100.0D0 /
+                      FLOAT (span, LONGREAL));
   BEGIN
     RTIO.PutText("\nBEGIN\n");
     FOR i := 0 TO tsIndex-1 BY 2 DO
@@ -2855,6 +2869,8 @@ PROCEDURE FinishBench() =
     RTIO.PutChar(' ');
     RTIO.PutInt(TRUNC((tEnd - tStart) * 1.0D6));
     RTIO.PutText("\nEND\n");
+    tsIndex := -1;
+    IF tStamps # NIL THEN DISPOSE(tStamps); END;
 
     RTIO.PutText("\nCollections: ");
     RTIO.PutInt(minorCollections + majorCollections);

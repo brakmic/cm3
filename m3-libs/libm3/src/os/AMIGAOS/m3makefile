@@ -1,0 +1,12 @@
+interface("OSConfig")
+implementation("OSConfigAmiga")
+implementation("PathnameAmiga")
+
+interface("OSErrorAmiga")
+implementation("OSErrorAmiga")
+
+interface("FileAmiga")
+implementation("FileAmiga")
+implementation("FSAmiga")
+implementation("ProcessAmiga")
+implementation("PipeAmiga")

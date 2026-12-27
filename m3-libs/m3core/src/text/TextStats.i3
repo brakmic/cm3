@@ -14,7 +14,7 @@ TYPE Op = { FromChar, FromWideChar, FromChars, FromWideChars,
             MultiCat, get_char, get_wide_char, get_chars, get_wide_chars }; 
 
 TYPE OpInfo = RECORD
-                Time1, Time2 : REAL := 0.0;
+                Time1, Time2 : LONGREAL := 0.0D0;
                 GroundCt, RecurseCt, IterCt: CARDINAL := 0;
                 MaxRecurseCt, MaxIterCt: CARDINAL := 0;
                 CurRecurseCt, CurIterCt: CARDINAL := 0;

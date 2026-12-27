@@ -8,3 +8,7 @@
 include_dir ("Common")
 include_dir ("WIN32")
 include_dir ("POSIX")
+
+if equal (OS_TYPE, "AMIGAOS")
+  include_dir ("AMIGAOS")
+end

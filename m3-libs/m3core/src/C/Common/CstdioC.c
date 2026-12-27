@@ -65,8 +65,10 @@ M3WRAP4(int, setvbuf, FILE*, char*, int, size_t)
 M3WRAP0(FILE*, tmpfile)
 M3WRAP2(int, ungetc, int, FILE*)
 #ifndef __HAIKU__
+#ifndef __amigaos__
 M3WRAP1_(int, getw, FILE*)
 M3WRAP2_(int, putw, int, FILE*)
+#endif
 #endif
 
 M3WRAP1_RETURN_VOID(clearerr, FILE*)
