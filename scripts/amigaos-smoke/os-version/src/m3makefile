@@ -1,0 +1,6 @@
+import("m3core")
+import("amigaos")
+import("libm3")
+
+implementation("Main")
+program("CM3OSVersion")

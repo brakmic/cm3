@@ -1,0 +1,5 @@
+interface("RTHooks")
+interface("AbiExternal")
+module("AbiSmoke")
+c_source("AbiExternalC")
+library("abi-smoke")

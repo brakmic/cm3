@@ -1,0 +1,2 @@
+INTERFACE AbiSmoke;
+END AbiSmoke.

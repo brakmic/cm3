@@ -1,0 +1,5 @@
+import("m3core")
+import("amigaos")
+
+implementation("Main")
+program("amiga-graphics-open-control")
