@@ -629,12 +629,17 @@ PROCEDURE AllocGlobalVarSpace (t: T) =
   END AllocGlobalVarSpace;
 
 PROCEDURE DeclType (t: T): Type.T =
-(* The type t is declared to the back end with: the type it is represented
-   as, which Check takes its size and memory type from.  For a scalar that
-   is its type less any BITS FOR, unless t is an alias of a packed field
-   or element; a structure is its own type.  (Declared with the packed
-   type, a local BITS 16 FOR [-100 .. 100] was to the C back end a
-   variable of sixteen bits that the code stored and loaded as eight.) *)
+(* The type t is declared to the back end with, and initialized as: the
+   type it is represented as, which Check takes its size and memory type
+   from.  For a scalar that is its type less any BITS FOR, unless t is an
+   alias of a packed field or element; a structure is its own type.
+   (Declared with the packed type, a local BITS 16 FOR [-100 .. 100] was
+   to the C back end a variable of sixteen bits that the code stored and
+   loaded as eight.  Initialized as the packed type, a variable BITS 20
+   FOR [0 .. 16_FFFFF] was stored as twenty bits of its thirty-two and
+   loaded as all of them: on a big-endian target the twenty are the
+   high-order bits, and 54 read 221184; on any target a negative value of
+   a signed type was not extended into the rest.) *)
   BEGIN
     IF t.packed_rep OR Type.IsStructured (t.type) THEN RETURN t.type END;
     RETURN RepTypeOf (t);
@@ -855,8 +860,8 @@ PROCEDURE ConstInit (t: T) =
             ("Variable's initial value contains runtime assignability "
              & "failure(s).");
         END;
-        Expr.PrepLiteral (constInitExpr, t.type, FALSE);
-        Expr.GenLiteral (constInitExpr, t.offset, t.type, FALSE);
+        Expr.PrepLiteral (constInitExpr, DeclType (t), FALSE);
+        Expr.GenLiteral (constInitExpr, t.offset, DeclType (t), FALSE);
         t.initDone := TRUE;
       END;
     END;
@@ -917,10 +922,10 @@ PROCEDURE LangInit (t: T) =
          init and wait until we get to the user defined initialization. *)
       t.initPending := TRUE;
     ELSE
-      IF Type.InitCost (t.type, FALSE) > 0 THEN
+      IF NOT t.global OR Type.InitCost (t.type, FALSE) > 0 THEN
         CG.Gen_location (t.origin);
         LoadLValue (t);
-        Type.InitValue (t.type, FALSE);
+        InitValue (t);
       END;
       IF (t.trace # NIL) AND (NOT t.imported) THEN
         IF (t.initExpr = NIL) OR (t.initDone) THEN
@@ -943,8 +948,40 @@ PROCEDURE ForceInit (t: T) =
     t.initPending := FALSE;
     CG.Gen_location (t.origin);
     LoadLValue (t);
-    Type.InitValue (t.type, FALSE);
+    InitValue (t);
   END ForceInit;
+
+PROCEDURE InitValue (t: T) =
+  (* Store t's initial value, before any initializer of its own, at the
+     address s0.A; pop.  A global's storage starts zero, and gets the
+     language-defined value where its type has one (InitCost > 0).  A
+     local's starts with whatever its frame held, which is not a value
+     where the language requires one (a reference, a subrange that does not
+     fill its storage): SRC stored the default there and nothing elsewhere,
+     since native code's uninitialised storage holds some value of an
+     INTEGER, a CHAR or a float.  But the value must also be fixed, and in
+     C (C11 6.3.2.1p2: M3C zeroes ordinary locals, but not the up-level
+     variables in a frame structure), in LLVM (an alloca never stored is
+     undef: two reads may differ, and `i = i` folds to FALSE) and in gcc
+     it is not.  So every local starts with a value: the language's where
+     the type has one, zero elsewhere, cm3's choice.  Stored where the
+     variable is declared, so a block's local starts so on every entry.  A
+     variable its statement binds (FOR, WITH, TYPECASE, an exception's
+     argument: BindType's needs_init FALSE) never gets here, and one with
+     an initializer only if something reads it first (initPending).
+
+     A local record or array is zeroed as its type less any BITS FOR: its
+     value has no bits past the base type's, and M3C declares a packed
+     local as the base type (BITS 23 FOR RECORD c1, c2: CHAR END is two
+     bytes there, so zeroing 23 bits would write past it: p280 at -O2). *)
+  BEGIN
+    IF t.global THEN
+      Type.InitValue (DeclType (t), zeroed := FALSE);
+    ELSE
+      Type.InitValue (Type.StripPacked (DeclType (t)), zeroed := FALSE,
+                      zeroRest := TRUE);
+    END;
+  END InitValue;
 
 (* EXPORTED *)
 PROCEDURE CopyOpenArray (arrayType: Type.T;  refType: Type.T) =
@@ -1026,7 +1063,7 @@ PROCEDURE UserInit (t: T) =
       IF (t.initZero) THEN
         t.initPending := FALSE;
         LoadLValue (t);
-        Type.Zero (t.type);
+        Type.Zero (DeclType (t));
       ELSIF t.initAllocated THEN
         t.initPending := FALSE;
         IF Expr.CheckUseFailure (t.initExpr) THEN
@@ -1057,9 +1094,10 @@ PROCEDURE UserInit (t: T) =
         END;
         t.initPending := FALSE;
         ArrayExpr.NoteUseTargetVar (t.initExpr);
-        AssignStmt.PrepForEmit (t.type, t.initExpr, initializing := TRUE);
+        AssignStmt.PrepForEmit (DeclType (t), t.initExpr, initializing := TRUE);
         LoadLValue (t);
-        AssignStmt.DoEmit (t.type, t.initExpr, t.cg_align, initializing := TRUE);
+        AssignStmt.DoEmit
+          (DeclType (t), t.initExpr, t.cg_align, initializing := TRUE);
       END;
       t.initDone := TRUE;
       Tracer.Schedule (t.trace);
@@ -1115,7 +1153,7 @@ PROCEDURE InitGlobal (t: T) =
   BEGIN
     IF (NOT t.initDone) AND (NOT t.external) THEN
       LoadLValue (t);
-      Type.InitValue (t.type, TRUE);
+      Type.InitValue (DeclType (t), TRUE);
     END;
   END InitGlobal;
 

@@ -5,26 +5,9 @@
 /* Portions Copyright 1996-2000, Critical Mass, Inc.               */
 /* See file COPYRIGHT-CMASS for details.                           */
 
-#define _NO_CRT_STDIO_INLINE 1 /* Do not accidentally export printf. */
-
-#if defined(_WIN32) && !defined(WIN32)
-#define WIN32
-#endif
+#include "m3core.h"
 
 #ifdef _MSC_VER
-#pragma warning(disable:4616) /* there is no warning x (unavoidable if targeting multiple compiler versions) */
-#pragma warning(disable:4619) /* there is no warning x (unavoidable if targeting multiple compiler versions) */
-#pragma warning(disable:4115) /* named type definition in parentheses */
-#pragma warning(disable:4100) /* unused parameter */
-#pragma warning(disable:4201) /* nonstandard extension: nameless struct/union */
-#pragma warning(disable:4214) /* nonstandard extension: bitfield other than int */
-#pragma warning(disable:4514) /* unused inline function removed */
-#pragma warning(disable:4705) /* statement has no effect for merely using assert() at -W4 */
-#pragma warning(disable:4209) /* nonstandard extension: benign re-typedef */
-#pragma warning(disable:4226) /* nonstandard extension: __export */
-#pragma warning(disable:4820) /* padding inserted */
-#pragma warning(disable:4255) /* () change to (void) */
-#pragma warning(disable:4668) /* #if of undefined symbol */
 #ifdef __cplusplus
 #pragma warning(disable:4611) /* setjmp interaction with destructors is not portable */
 #endif
@@ -37,6 +20,22 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+
+/* Even in year 2026 these are not always defined (I386_MINGW). */
+#ifdef _X86_
+#ifndef CONTEXT_EXCEPTION_ACTIVE
+#define CONTEXT_EXCEPTION_ACTIVE    0x08000000
+#endif
+#ifndef CONTEXT_EXCEPTION_REQUEST
+#define CONTEXT_EXCEPTION_REQUEST   0x40000000
+#endif
+#ifndef CONTEXT_EXCEPTION_REPORTING
+#define CONTEXT_EXCEPTION_REPORTING 0x80000000
+#endif
+#endif
+M3_STATIC_ASSERT (CONTEXT_EXCEPTION_ACTIVE    == 0x08000000);
+M3_STATIC_ASSERT (CONTEXT_EXCEPTION_REQUEST   == 0x40000000);
+M3_STATIC_ASSERT (CONTEXT_EXCEPTION_REPORTING == 0x80000000);
 
 #if 0
 //#include <stdio.h>
@@ -162,6 +161,10 @@ void ThreadWin32__DeleteContext(void** p)
 
 /*-------------------------------------------------------------------------*/
 /* process stopped and live stack and registers (garbage collection) */
+
+/* p, the collector's callback, is a Modula-3 PROCEDURE (start, limit:
+   ADDRESS), and ADDRESS is char* in C: p is declared and called with that
+   type, the one the callee is defined with. */
 
 /* A thread can be stopped while its stack is growing: its stack pointer
    has already moved into the guard page below the committed stack, but it
@@ -292,7 +295,7 @@ void ThreadWin32__ProcessStopped(
     char* stackStart,
     char* stackEnd,
     CONTEXT* context,
-    void (*p)(void* start, void* limit))
+    void (*p)(char* start, char* limit))
 {
   volatile char assertReadable = { 0 };
   char* top = { 0 };
@@ -321,9 +324,9 @@ void ThreadWin32__ProcessStopped(
  /* process registers */
 
 #ifdef _X86_
-  p(&context->Edi, &context->Eip); /* carefully pick out just a few registers */
+  p((char*)&context->Edi, (char*)&context->Eip); /* carefully pick out just a few registers */
 #else
-  p(context, context + 1); /* just do the whole thing */
+  p((char*)context, (char*)(context + 1)); /* just do the whole thing */
 #endif
 
     /* ?? handle register stack; don't know if this is correct ?? */
@@ -335,7 +338,7 @@ void ThreadWin32__ProcessStopped(
 #endif
 }
 
-void ThreadWin32__ProcessLive(char *bottom, void (*p)(void *start, void *limit))
+void ThreadWin32__ProcessLive(char *bottom, void (*p)(char *start, char *limit))
 {
   // Wrap in struct to avoid warning about taking address of array.
   struct {
@@ -358,7 +361,7 @@ void ThreadWin32__ProcessLive(char *bottom, void (*p)(void *start, void *limit))
         p(top, bottom);
     else if (top > bottom)
         p(bottom, top);
-    p(&s, 1 + &s);
+    p((char*)&s, (char*)(1 + &s));
 #ifdef _IA64_
 #error ia64?
     p(bottom, __getReg(?)); /* bsp? bspstore? try numbers until we find it? */
@@ -371,9 +374,10 @@ void ThreadWin32__ProcessLive(char *bottom, void (*p)(void *start, void *limit))
 
 /* implementing variables in C greatly increase debuggability (symbols work) */
 
+/* m3_uint32_t, not DWORD: ThreadWin32.i3 declares these UINT32. */
 #define threadIndex ThreadWin32__threadIndex
 
-DWORD threadIndex = TLS_OUT_OF_INDEXES;
+m3_uint32_t threadIndex = (m3_uint32_t)TLS_OUT_OF_INDEXES;
 CRITICAL_SECTION ThreadWin32__activeLock;   /* global lock for list of active threads */
 CRITICAL_SECTION ThreadWin32__slotLock;     /* global lock for thread slots table which maps untraced to traced */
 CRITICAL_SECTION ThreadWin32__heapLock;
@@ -381,12 +385,12 @@ CRITICAL_SECTION ThreadWin32__perfLock;
 CRITICAL_SECTION ThreadWin32__initLock;
 CRITICAL_SECTION ThreadWin32__joinLock;     /* the lock of every T's join Condition */
 
-EXTERN_CONST DWORD ThreadWin32__TLS_OUT_OF_INDEXES = TLS_OUT_OF_INDEXES;
-EXTERN_CONST DWORD ThreadWin32__WAIT_OBJECT_0 = WAIT_OBJECT_0;
-EXTERN_CONST DWORD ThreadWin32__WAIT_TIMEOUT = WAIT_TIMEOUT;
-EXTERN_CONST DWORD ThreadWin32__CREATE_SUSPENDED = CREATE_SUSPENDED;
-EXTERN_CONST DWORD ThreadWin32__DUPLICATE_SAME_ACCESS = DUPLICATE_SAME_ACCESS;
-EXTERN_CONST DWORD ThreadWin32__INFINITE = INFINITE;
+EXTERN_CONST m3_uint32_t ThreadWin32__TLS_OUT_OF_INDEXES = (m3_uint32_t)TLS_OUT_OF_INDEXES;
+EXTERN_CONST m3_uint32_t ThreadWin32__WAIT_OBJECT_0 = (m3_uint32_t)WAIT_OBJECT_0;
+EXTERN_CONST m3_uint32_t ThreadWin32__WAIT_TIMEOUT = (m3_uint32_t)WAIT_TIMEOUT;
+EXTERN_CONST m3_uint32_t ThreadWin32__CREATE_SUSPENDED = (m3_uint32_t)CREATE_SUSPENDED;
+EXTERN_CONST m3_uint32_t ThreadWin32__DUPLICATE_SAME_ACCESS = (m3_uint32_t)DUPLICATE_SAME_ACCESS;
+EXTERN_CONST m3_uint32_t ThreadWin32__INFINITE = (m3_uint32_t)INFINITE;
 
 #if 1
 

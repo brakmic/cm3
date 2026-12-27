@@ -6,3 +6,6 @@
 # Windows command scripts must keep CRLF.
 *.cmd text eol=crlf
 *.bat text eol=crlf
+
+# WSL runs these scripts directly from Windows checkouts.
+scripts/amigaos-smoke/headless/*.sh text eol=lf

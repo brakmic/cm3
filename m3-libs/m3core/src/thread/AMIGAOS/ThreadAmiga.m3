@@ -30,25 +30,25 @@ VAR
 
 PROCEDURE Fork(<*UNUSED*> cl: Closure): T =
   BEGIN
-    RTProcess.Crash("Thread.Fork is unavailable on AmigaOS");
+    RTProcess.Crash(NIL, "Thread.Fork is unavailable on AmigaOS");
     RETURN NIL;
   END Fork;
 
 PROCEDURE Join(<*UNUSED*> t: T): REFANY =
   BEGIN
-    RTProcess.Crash("Thread.Join is unavailable on AmigaOS");
+    RTProcess.Crash(NIL, "Thread.Join is unavailable on AmigaOS");
     RETURN NIL;
   END Join;
 
 PROCEDURE Wait(<*UNUSED*> m: Mutex; <*UNUSED*> c: Condition) =
   BEGIN
-    RTProcess.Crash("Thread.Wait needs another running thread");
+    RTProcess.Crash(NIL, "Thread.Wait needs another running thread");
   END Wait;
 
 PROCEDURE LockMutex(m: Mutex) =
   BEGIN
     IF m.held THEN
-      RTProcess.Crash("Recursive mutex acquisition on AmigaOS");
+      RTProcess.Crash(NIL, "Recursive mutex acquisition on AmigaOS");
     END;
     m.held := TRUE;
   END LockMutex;
@@ -56,7 +56,7 @@ PROCEDURE LockMutex(m: Mutex) =
 PROCEDURE UnlockMutex(m: Mutex) =
   BEGIN
     IF NOT m.held THEN
-      RTProcess.Crash("Mutex release without acquisition on AmigaOS");
+      RTProcess.Crash(NIL, "Mutex release without acquisition on AmigaOS");
     END;
     m.held := FALSE;
   END UnlockMutex;
@@ -82,7 +82,7 @@ PROCEDURE Signal(<*UNUSED*> c: Condition) =
 PROCEDURE Pause(n: LONGREAL) =
   BEGIN
     IF n > 0.0D0 THEN
-      RTProcess.Crash("Thread.Pause is unavailable on AmigaOS");
+      RTProcess.Crash(NIL, "Thread.Pause is unavailable on AmigaOS");
     END;
   END Pause;
 
@@ -94,7 +94,7 @@ PROCEDURE Self(): T =
 PROCEDURE Alert(t: T) =
   BEGIN
     IF t # mainThread THEN
-      RTProcess.Crash("Unknown AmigaOS thread");
+      RTProcess.Crash(NIL, "Unknown AmigaOS thread");
     END;
     alerted := TRUE;
   END Alert;
@@ -156,7 +156,7 @@ PROCEDURE DisableSwitching() =
 PROCEDURE EnableSwitching() =
   BEGIN
     IF switchDepth = 0 THEN
-      RTProcess.Crash("Unbalanced scheduler critical section");
+      RTProcess.Crash(NIL, "Unbalanced scheduler critical section");
     END;
     DEC(switchDepth);
   END EnableSwitching;
@@ -169,7 +169,7 @@ PROCEDURE LockHeap() =
 PROCEDURE UnlockHeap() =
   BEGIN
     IF heapLockDepth = 0 THEN
-      RTProcess.Crash("Unbalanced heap critical section");
+      RTProcess.Crash(NIL, "Unbalanced heap critical section");
     END;
     DEC(heapLockDepth);
   END UnlockHeap;
@@ -180,7 +180,7 @@ PROCEDURE BroadcastHeap() =
 
 PROCEDURE WaitHeap() =
   BEGIN
-    RTProcess.Crash("Heap wait needs another running thread");
+    RTProcess.Crash(NIL, "Heap wait needs another running thread");
   END WaitHeap;
 
 PROCEDURE MyHeapState(): UNTRACED REF RTHeapRep.ThreadState =

@@ -98,6 +98,7 @@ T = M3CG_DoNothing.T OBJECT
         RTHooks_ReportFault_id := M3ID.NoID;
         RTHooks_ReportFault_imported_or_declared := FALSE;
         RTStack_ThrowM3Exc_id := M3ID.NoID;
+        RT0_ModulePtr_id := M3ID.NoID;
         alloca_id := M3ID.NoID;
         setjmp_id := M3ID.NoID;
         jmpbuf_size_id := M3ID.NoID;
@@ -3452,6 +3453,7 @@ BEGIN
     self.RTException_ResumeRaise_id := M3ID.Add("RTException__ResumeRaise");
     self.RTHooks_AssertFailed_id := M3ID.Add("RTHooks__AssertFailed");
     self.RTStack_ThrowM3Exc_id := M3ID.Add("RTStack__ThrowM3Exc");
+    self.RT0_ModulePtr_id := M3ID.Add("RT0__ModulePtr");
     SuppressLineDirective(self, 1, "begin_unit");
     IF NUMBER(multipass.op_data[M3CG_Binary.Op.case_jump]^) > 0 THEN
         IF CaseDefaultAssertFalse THEN
@@ -3462,12 +3464,23 @@ BEGIN
         print(self, Prefix[i] & "\n");
     END;
     IF Target.Extended.size = 128 THEN
-      (* g++ < 13 and clang++ have no _Float128 in C++; __float128 is the
-         same IEEE binary128 type on x86-64, and libquadmath's own type. *)
+      (* EXTENDED is the C compiler's long double where that is binary128
+         (a 113-bit significand), with the C library's truncl, floorl and
+         ceill; otherwise _Float128, with libquadmath's truncq, floorq and
+         ceilq.  The choice is the C compiler's, not the target's name.
+         M3_EXTENDED_MATH(trunc) names the one or the other.  g++ < 13 and
+         clang++ have no _Float128 in C++; __float128 is the same IEEE
+         binary128 type on x86-64, and libquadmath's own type. *)
+      print(self, "#if defined(__LDBL_MANT_DIG__) && __LDBL_MANT_DIG__ == 113\n" &
+                  "typedef long double EXTENDED;\n" &
+                  "#define M3_EXTENDED_MATH(f) f##l\n" &
+                  "#else\n");
       print(self, "#if defined(__cplusplus)\n" &
                   "#define _Float128 __float128\n" &
                   "#endif\n");
-      print(self, "typedef _Float128 EXTENDED;\n");
+      print(self, "typedef _Float128 EXTENDED;\n" &
+                  "#define M3_EXTENDED_MATH(f) f##q\n" &
+                  "#endif\n");
     ELSE
       print(self,"typedef double EXTENDED;\n");
     END;
@@ -5182,31 +5195,31 @@ BEGIN
     IF Target.Extended.size = 128 THEN
       text[ConvertOp.Round] :=
         "#ifndef m3_round\n#define m3_round m3_round\n" &
-        "_Float128 truncq(_Float128);\n" &
+        "EXTENDED M3_EXTENDED_MATH(trunc)(EXTENDED);\n" &
         "static INT64 __stdcall m3_round(EXTENDED f) {\n" &
-        " EXTENDED t = truncq(f), d = f - t;\n" &
-        " int odd = t != 2 * truncq(t / 2);\n" &
+        " EXTENDED t = M3_EXTENDED_MATH(trunc)(f), d = f - t;\n" &
+        " int odd = t != 2 * M3_EXTENDED_MATH(trunc)(t / 2);\n" &
         " if (d > 0.5 || (d == 0.5 && odd)) t += 1;\n" &
         " else if (d < -0.5 || (d == -0.5 && odd)) t -= 1;\n" &
         " return (INT64)t; }\n" &
         "#endif";
       text[ConvertOp.Trunc] :=
         "#ifndef m3_trunc\n#define m3_trunc m3_trunc\n" &
-        "_Float128 truncq(_Float128);\n" &
+        "EXTENDED M3_EXTENDED_MATH(trunc)(EXTENDED);\n" &
         "static INT64 __stdcall m3_trunc(EXTENDED f) {\n" &
-        " return (INT64)truncq(f); }\n" &
+        " return (INT64)M3_EXTENDED_MATH(trunc)(f); }\n" &
         "#endif";
       text[ConvertOp.Floor] :=
         "#ifndef m3_floor\n#define m3_floor m3_floor\n" &
-        "_Float128 floorq(_Float128);\n" &
+        "EXTENDED M3_EXTENDED_MATH(floor)(EXTENDED);\n" &
         "static INT64 __stdcall m3_floor(EXTENDED f) {\n" &
-        " return (INT64)floorq(f); }\n" &
+        " return (INT64)M3_EXTENDED_MATH(floor)(f); }\n" &
         "#endif";
       text[ConvertOp.Ceiling] :=
         "#ifndef m3_ceil\n#define m3_ceil m3_ceil\n" &
-        "_Float128 ceilq(_Float128);\n" &
+        "EXTENDED M3_EXTENDED_MATH(ceil)(EXTENDED);\n" &
         "static INT64 __stdcall m3_ceil(EXTENDED f) {\n" &
-        " return (INT64)ceilq(f); }\n" &
+        " return (INT64)M3_EXTENDED_MATH(ceil)(f); }\n" &
         "#endif";
     ELSE
       text[ConvertOp.Round] :=
@@ -6700,7 +6713,9 @@ VAR suffix := '\000';
 BEGIN
 (* 1.2e3 => 1.2e3F float/REAL
    1.2d3 => 1.2e3  double/LONGREAL
-   1.2x3 => 1.2e3Q _Float128/EXTENDED
+   1.2x3 => 1.2e3Q _Float128/EXTENDED, or long double/EXTENDED where
+            that is binary128: gcc and clang read the Q suffix there as
+            long double's or as a type of the same format
 *)
     FOR i := 0 TO len - 1 DO
         ch := modulaBuf[i];
@@ -6748,6 +6763,30 @@ END Segments_init_float;
 
 (*------------------------------------------------------------ PROCEDUREs ---*)
 
+PROCEDURE ReturnTypeText (self: T; cgtype: CGType; typeid: TypeUID; name: Name): TEXT =
+(* The C result type of a procedure.  A procedure whose result type is
+   RT0.ModulePtr returns ADDRESS.  Such a procedure may be called through
+   an RT0.Binder value: module binders (m3front's Module.EmitDecl and
+   BuildImportLink, RTLinkerX) and any procedure assigned to a Binder
+   (p247).  RTLinker calls binders that way, and call_indirect calls a
+   procedure value through a C type made from cgtypes alone,
+   ADDRESS (__cdecl* )(INTEGER), so a binder must be defined with that type:
+   calling a function through a pointer to a different function type is
+   undefined in C and C++, and clang's -fsanitize=function reports it.
+   The name "RT0__ModulePtr" is no such type: TypeText typedefs it to
+   ADDRESS in a unit that has not declared RT0.ModulePtr, but a unit that
+   has declared it, such as RTLinker.i3, makes it a pointer to the module
+   record, so a binder's C type depended on the unit that defined it.
+   TypeText is still called for its typedef, which later uses of the name
+   in this unit may need. *)
+VAR text := TypeText (self, cgtype, typeid, name);
+BEGIN
+    IF name = self.RT0_ModulePtr_id AND cgtype = CGType.Addr THEN
+        RETURN cgtypeToText[cgtype] & " ";
+    END;
+    RETURN text;
+END ReturnTypeText;
+
 PROCEDURE import_procedure(
     self: T; name: Name; parameter_count: INTEGER;
     return_type: CGType; callingConvention: CallingConvention;
@@ -6772,7 +6811,7 @@ BEGIN
     proc := NEW(Proc_t, name := name, parameter_count := parameter_count,
                 return_type := return_type, imported := TRUE,
                 external := external,
-                return_type_text := TypeText (self, return_type, return_typeid, return_typename),
+                return_type_text := ReturnTypeText (self, return_type, return_typeid, return_typename),
                 callingConvention := callingConvention).Init(self);
 
     IF name = self.RTHooks_ReportFault_id THEN
@@ -6829,7 +6868,7 @@ BEGIN
 
     proc := NEW(Proc_t, name := name, parameter_count := parameter_count,
                 return_type := return_type, level := level,
-                return_type_text := TypeText (self, return_type, return_typeid, return_typename),
+                return_type_text := ReturnTypeText (self, return_type, return_typeid, return_typename),
                 callingConvention := callingConvention, exported := exported,
                 parent := parent).Init(self);
 

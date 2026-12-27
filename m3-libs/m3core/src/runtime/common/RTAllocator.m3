@@ -77,14 +77,14 @@ PROCEDURE Clone (ref: REFANY): REFANY
     IF Word.And(LOOPHOLE(ref, Word.T), 1) # 0 THEN RETURN ref; END;
 
     hdr := LOOPHOLE(ref, ADDRESS) - ADRSIZE(Header);
-    def := RTType.Get (RT0.GetTypecode (hdr));
+    def := RTType.Get(hdr.typecode);
     dataSize := ReferentSize(hdr);
 
     INC(thread.inCritical);
     res := AllocTraced(dataSize, def.dataAlignment, thread^);
     IF res = NIL THEN DEC(thread.inCritical); RAISE OutOfMemory; END;
     LOOPHOLE(res - ADRSIZE(Header), RefHeader)^ :=
-        RT0.Pack (typecode := def.typecode, dirty := TRUE);
+        Header{typecode := def.typecode, dirty := TRUE};
     RTMisc.Copy(LOOPHOLE(ref, ADDRESS), res, dataSize);
     IF def.kind = ORD (TK.Array) THEN
       (* open array: update the internal pointer *)
@@ -98,7 +98,9 @@ PROCEDURE Clone (ref: REFANY): REFANY
         ELSE BumpCnt (def.typecode);
       END;
     END;
-    IF (callback # NIL) THEN callback (LOOPHOLE(res, REFANY)) END;
+    IF (callback # NIL) AND NOT InCollector () THEN
+      callback (LOOPHOLE(res, REFANY));
+    END;
     RETURN LOOPHOLE(res, REFANY);
   END Clone;
 
@@ -223,12 +225,14 @@ PROCEDURE GetTracedRef (def: RT0.TypeDefn): REFANY =
     res := AllocTraced(def.dataSize, def.dataAlignment, thread^);
     IF res = NIL THEN DEC(thread.inCritical); RETURN NIL; END;
     LOOPHOLE(res - ADRSIZE(Header), RefHeader)^ :=
-        RT0.Pack (typecode := def.typecode, dirty := TRUE);
+        Header{typecode := def.typecode, dirty := TRUE};
     IF def.initProc # NIL THEN def.initProc(res) END;
     DEC(thread.inCritical);
 
     IF countsOn THEN BumpCnt(def.typecode) END;
-    IF (callback # NIL) THEN callback (LOOPHOLE(res, REFANY)) END;
+    IF (callback # NIL) AND NOT InCollector () THEN
+      callback (LOOPHOLE(res, REFANY));
+    END;
     RETURN LOOPHOLE(res, REFANY);
   END GetTracedRef;
 
@@ -245,12 +249,14 @@ PROCEDURE GetTracedObj (def: RT0.TypeDefn): ROOT =
     res := AllocTraced(def.dataSize, def.dataAlignment, thread^);
     IF res = NIL THEN DEC(thread.inCritical); RETURN NIL; END;
     LOOPHOLE(res - ADRSIZE(Header), RefHeader)^ :=
-        RT0.Pack (typecode := def.typecode, dirty := TRUE);
+        Header{typecode := def.typecode, dirty := TRUE};
     InitObj (res, LOOPHOLE(def, RT0.ObjectTypeDefn));
     DEC(thread.inCritical);
 
     IF countsOn THEN BumpCnt(def.typecode) END;
-    IF (callback # NIL) THEN callback (LOOPHOLE(res, REFANY)) END;
+    IF (callback # NIL) AND NOT InCollector () THEN
+      callback (LOOPHOLE(res, REFANY));
+    END;
     RETURN LOOPHOLE(res, REFANY);
   END GetTracedObj;
 
@@ -288,7 +294,7 @@ PROCEDURE GetUntracedObj (def: RT0.TypeDefn): UNTRACED ROOT =
     IF res = NIL THEN RETURN NIL END;
     res := res + hdrSize;
     LOOPHOLE(res - ADRSIZE(Header), RefHeader)^ :=
-        RT0.Pack (typecode := def.typecode);
+        Header{typecode := def.typecode};
     InitObj (res, LOOPHOLE(def, RT0.ObjectTypeDefn));
     IF countsOn THEN BumpCnt (def.typecode) END;
     RETURN res;
@@ -319,12 +325,14 @@ PROCEDURE GetOpenArray (def: RT0.TypeDefn; READONLY s: Shape): REFANY =
     res := AllocTraced(dataSize, def.dataAlignment, thread^);
     IF res = NIL THEN DEC(thread.inCritical); RETURN NIL; END;
     LOOPHOLE(res - ADRSIZE(Header), RefHeader)^ :=
-        RT0.Pack (typecode := def.typecode, dirty := TRUE);
+        Header{typecode := def.typecode, dirty := TRUE};
     InitArray (res, LOOPHOLE(def, RT0.ArrayTypeDefn), s);
     DEC(thread.inCritical);
 
     IF countsOn THEN BumpSize (def.typecode, dataSize) END;
-    IF (callback # NIL) THEN callback (LOOPHOLE(res, REFANY)) END;
+    IF (callback # NIL) AND NOT InCollector () THEN
+      callback (LOOPHOLE(res, REFANY));
+    END;
     RETURN LOOPHOLE(res, REFANY);
   END GetOpenArray;
 
@@ -392,11 +400,29 @@ PROCEDURE AllocTraced (dataSize, dataAlignment: CARDINAL;
         RTOS.LockHeap();
         (* make sure the collector gets a chance to keep up with NEW... *)
         CollectEnough();
-        RETURN LongAlloc (dataSize, dataAlignment, thread.pool);
+        res := LongAlloc (dataSize, dataAlignment, thread.pool);
+        (* Between RTOS.UnlockHeap and INC(thread.inCritical) below, this
+           thread can be stopped for a collection before its caller has
+           written the new object's header.  The object's memory is zero,
+           which parses as one-word fillers; for a large object they stop
+           at the end of the first page of its run, and nothing on that
+           page reaches into the next, so the run no longer parses.  So
+           until then the object is a filler of its own size. *)
+        IF res # NIL THEN
+          InsertFiller(res - ADRSIZE(Header), ADRSIZE(Header) + dataSize);
+        END;
       FINALLY
         RTOS.UnlockHeap();
         INC(thread.inCritical);
       END;
+      (* Back in the critical section, so the filler can go.  Its header
+         word is the caller's to overwrite with the real header; its
+         length word is the referent's first word, which must be zero
+         again, as memory from the pool is. *)
+      IF res # NIL AND dataSize # 0 THEN
+        LOOPHOLE(res, UNTRACED REF INTEGER)^ := 0;
+      END;
+      RETURN res;
     END;
 
     (* Align the referent *)

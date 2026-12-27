@@ -7,7 +7,7 @@ PROCEDURE Exit(n: INTEGER) =
     Cstdlib.exit(n);
   END Exit;
 
-PROCEDURE Crash() =
+PROCEDURE Crash(<*UNUSED*> context: ADDRESS) =
   BEGIN
     Cstdlib.abort();
     LOOP END;

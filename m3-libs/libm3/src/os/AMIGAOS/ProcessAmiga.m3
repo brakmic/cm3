@@ -33,7 +33,7 @@ PROCEDURE Exit(code: ExitCode := 0) =
 
 PROCEDURE Crash(message: TEXT) =
   BEGIN
-    RTProcess.Crash(message);
+    RTProcess.Crash(NIL, message);
   END Crash;
 
 PROCEDURE RegisterExitor(exitor: PROCEDURE()) =
